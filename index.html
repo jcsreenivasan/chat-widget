@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Advisor Chat Widget Demo</title>
+  <link rel="stylesheet" href="chat-widget.css" />
+  <style>
+    /* Demo page styles — not part of the widget */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #F9FAFB;
+      color: #374151;
+      min-height: 100vh;
+    }
+
+    .demo-nav {
+      background: #fff;
+      border-bottom: 1px solid #E5E7EB;
+      padding: 0 32px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .demo-nav .logo {
+      font-size: 18px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .demo-nav .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .demo-nav .nav-links a {
+      text-decoration: none;
+      color: #6B7280;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .demo-hero {
+      max-width: 760px;
+      margin: 80px auto 0;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .demo-hero h1 {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #111827;
+      margin-bottom: 20px;
+    }
+
+    .demo-hero h1 span {
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .demo-hero p {
+      font-size: 18px;
+      color: #6B7280;
+      line-height: 1.65;
+      max-width: 520px;
+      margin: 0 auto 40px;
+    }
+
+    .demo-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35);
+    }
+
+    .demo-features {
+      max-width: 900px;
+      margin: 80px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .demo-card {
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .demo-card .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #EEF2FF, #EDE9FE);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+
+    .demo-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .demo-card p {
+      font-size: 14px;
+      color: #6B7280;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Demo page chrome -->
+  <nav class="demo-nav">
+    <span class="logo">FinanceAI</span>
+    <ul class="nav-links">
+      <li><a href="#">Features</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+  </nav>
+
+  <section class="demo-hero">
+    <h1>Your personal <span>AI Financial</span> Advisor</h1>
+    <p>Get smart, personalized answers to your investment and savings questions — powered by AI that understands your goals.</p>
+    <a href="#" class="demo-cta">Get started free</a>
+  </section>
+
+  <section class="demo-features">
+    <div class="demo-card">
+      <div class="icon">📈</div>
+      <h3>Smart Portfolio Insights</h3>
+      <p>Get real-time analysis of your holdings with actionable recommendations tailored to your risk profile.</p>
+    </div>
+    <div class="demo-card">
+      <div class="icon">🎯</div>
+      <h3>Goal-Based Planning</h3>
+      <p>Define your financial goals and let our AI map out a clear path to achieve them on your timeline.</p>
+    </div>
+    <div class="demo-card">
+      <div class="icon">🔒</div>
+      <h3>Bank-Level Security</h3>
+      <p>Your data is encrypted end-to-end and never shared. We take privacy as seriously as you take your finances.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CHAT WIDGET — all widget markup lives inside #cw-widget
+       ============================================================ -->
+  <!-- Chat popup — toggled by launcher & bubble clicks -->
+  <div id="cw-chat" class="cw-chat" aria-hidden="true" role="dialog" aria-label="AI Advisor Chat">
+    <div class="cw-chat__header">
+      <img src="logo.png" class="cw-chat__logo" alt="" width="26" height="26" />
+      <span class="cw-chat__title">Ask AI Advisor</span>
+      <button id="cw-chat-close" class="cw-chat__close" aria-label="Close chat" type="button">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M1 1L11 11M11 1L1 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="cw-chat__body"></div>
+  </div>
+
+  <div id="cw-widget" class="cw-widget">
+
+    <!-- Launcher row: logo (left) + button (right) -->
+    <div class="cw-launcher-row">
+      <img id="cw-logo" class="cw-logo" src="ai-logo.png" alt="AI Advisor" width="63" height="63" />
+      <button id="cw-launcher" class="cw-launcher" aria-label="Ask AI Advisor" type="button">
+        <span id="cw-launcher-label" class="cw-launcher__label">Ask AI Advisor</span>
+      </button>
+    </div>
+
+  </div>
+  <!-- end #cw-widget -->
+
+  <script src="chat-widget.js"></script>
+</body>
+</html>
